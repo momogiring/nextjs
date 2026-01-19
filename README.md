@@ -39,7 +39,18 @@ nextjs/
 │   ├── layout.tsx             # 루트 레이아웃 컴포넌트 (모든 페이지에 적용)
 │   └── page.tsx               # 홈 페이지 컴포넌트 (/ 경로)
 │
+├── components/                 # 공통 컴포넌트
+│   └── providers/              # Provider 컴포넌트
+│       └── ReduxProvider.tsx  # Redux Provider 컴포넌트
+│
+├── features/                   # Feature-based 기능 디렉토리
+│   └── index.ts               # Feature exports
+│
 ├── lib/                        # 유틸리티 및 헬퍼 함수
+│   ├── hooks/                 # 커스텀 Hooks
+│   │   └── redux.ts           # Redux 타입 안전 Hooks
+│   ├── store/                 # Redux Store 설정
+│   │   └── store.ts           # Redux Store 구성
 │   └── utils.ts               # 공통 유틸리티 함수 (shadcn/ui의 cn 함수 등)
 │
 ├── public/                     # 정적 파일 디렉토리
@@ -47,6 +58,7 @@ nextjs/
 │   ├── vercel.svg             # Vercel 로고
 │   └── ...                    # 기타 정적 리소스
 │
+├── .env.example                # 환경 변수 예제 파일
 ├── components.json             # shadcn/ui 설정 파일
 ├── eslint.config.mjs           # ESLint 설정 파일
 ├── next.config.ts              # Next.js 설정 파일
@@ -67,10 +79,20 @@ Next.js App Router의 핵심 디렉토리입니다. 이 폴더 내의 파일과 
 - **`globals.css`**: 전역 CSS 파일입니다. Tailwind CSS 디렉티브와 커스텀 CSS 변수(shadcn/ui 테마)를 포함합니다.
 - **`favicon.ico`**: 웹사이트 파비콘입니다.
 
+### `/components`
+공통 컴포넌트를 저장하는 디렉토리입니다.
+
+- **`providers/ReduxProvider.tsx`**: Redux Store를 애플리케이션에 제공하는 Provider 컴포넌트입니다. Client Component로 작성되어 있습니다.
+
+### `/features`
+Feature-based 구조로 기능을 모듈화하는 디렉토리입니다. 각 기능별로 독립적인 폴더를 생성하여 컴포넌트, hooks, store, API 등을 관리합니다.
+
 ### `/lib`
 공통 유틸리티 함수와 헬퍼 모듈을 저장하는 디렉토리입니다.
 
 - **`utils.ts`**: 유틸리티 함수를 모아놓은 파일입니다. 현재는 `cn` 함수(clsx와 tailwind-merge를 결합한 클래스명 유틸리티)가 포함되어 있습니다.
+- **`store/store.ts`**: Redux Store 설정 파일입니다. `configureStore`를 사용하여 Store를 생성하고 타입을 export합니다.
+- **`hooks/redux.ts`**: Redux를 사용하기 위한 타입 안전 Hooks입니다. `useAppDispatch`와 `useAppSelector`를 제공합니다.
 
 ### `/public`
 정적 파일(이미지, 아이콘, 폰트 등)을 저장하는 디렉토리입니다. 이 폴더의 파일은 `/` 경로에서 직접 접근 가능합니다.
@@ -118,15 +140,18 @@ npm start
 npm run lint
 ```
 
-## 추가 설정 필요 사항
+## 현재 설정 상태
 
-현재 프로젝트는 기본 설정만 완료된 상태입니다. 다음 설정이 필요할 수 있습니다:
+### ✅ 완료된 설정
+- Redux Store 설정 및 Provider 연결 (`lib/store/store.ts`, `components/providers/ReduxProvider.tsx`)
+- Redux 타입 안전 Hooks (`lib/hooks/redux.ts`)
+- Feature-based 폴더 구조 기본 디렉토리 생성 (`features/`)
+- 환경 변수 예제 파일 (`.env.example`)
 
-- Redux Store 설정 및 Provider 연결
-- RTK Query API 설정
-- Feature-based 폴더 구조 구성
-- SignalR 연결 설정
-- 환경 변수 설정 (.env 파일)
+### 🔄 추가 설정 가능 사항
+- RTK Query API 설정 (서버 상태 관리)
+- SignalR 연결 설정 (실시간 통신)
+- 실제 Feature 모듈 개발 (각 기능별 폴더 및 파일 생성)
 
 ## 참고 자료
 
