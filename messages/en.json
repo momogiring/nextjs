@@ -1,0 +1,25 @@
+{
+    "common": {
+      "login": "Login",
+      "logout": "Logout",
+      "dashboard": "Dashboard",
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "auth": {
+      "title": "Login",
+      "id": "ID",
+      "password": "Password",
+      "idPlaceholder": "Enter your ID",
+      "passwordPlaceholder": "Enter your password",
+      "loginButton": "Login",
+      "loginLoading": "Logging in...",
+      "loginFailed": "Login request failed."
+    },
+    "menu": {
+      "dashboard": "Dashboard",
+      "accessControl": "Access Control",
+      "cardUsers": "Card Users",
+      "cards": "Cards"
+    }
+  }

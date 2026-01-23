@@ -1,0 +1,25 @@
+{
+    "common": {
+      "login": "로그인",
+      "logout": "로그아웃",
+      "dashboard": "대시보드",
+      "save": "저장",
+      "cancel": "취소"
+    },
+    "auth": {
+      "title": "로그인",
+      "id": "ID",
+      "password": "비밀번호",
+      "idPlaceholder": "ID를 입력하세요",
+      "passwordPlaceholder": "비밀번호를 입력하세요",
+      "loginButton": "로그인",
+      "loginLoading": "로그인 중...",
+      "loginFailed": "로그인 요청에 실패했습니다."
+    },
+    "menu": {
+      "dashboard": "대시보드",
+      "accessControl": "접근 관리",
+      "cardUsers": "카드 사용자",
+      "cards": "카드"
+    }
+  }

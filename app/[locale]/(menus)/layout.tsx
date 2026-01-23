@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { PanelLeftClose, PanelLeftOpen, ChevronUp, ChevronDown } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { SidebarMenu } from '@/features/menu/components/SidebarMenu';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 
 export default function MenusLayout({
   children,
@@ -23,7 +24,7 @@ export default function MenusLayout({
         }`}
       >
         {/* 이미지 영역 - 최상단 */}
-        <div className="h-20 bg-blue-500 flex items-center justify-center relative shrink-0">
+        <div className="h-16 bg-blue-500 flex items-center justify-center relative shrink-0">
           {!sidebarCollapsed && <div className="text-white font-bold">로고</div>}
           {/* 사이드바 접기/펼치기 버튼 - 항상 보임 */}
           <Button
@@ -49,21 +50,20 @@ export default function MenusLayout({
       {/* 우측 영역 - 세로 레이아웃 */}
       <div className="flex flex-col flex-1 min-w-0">
         {/* 탑바 - 상단, 남은 너비 전체 */}
-        <header className="bg-card border-b border-border shrink-0">
-          <div
-            className={`transition-all duration-300 flex items-center justify-between px-4 ${
-              topbarCollapsed ? 'h-8' : 'h-16'
-            }`}
-          >
+        <header 
+          className={`bg-card border-b border-border shrink-0 transition-all duration-300 ${
+            topbarCollapsed ? 'h-8' : 'h-16'
+          }`}
+        >
+          <div className="flex items-center justify-between px-4 h-full">
             {!topbarCollapsed && (
               <div className="flex items-center gap-4">
                 <h1 className="text-lg font-semibold">제목</h1>
               </div>
             )}
             <div className="flex items-center gap-2 ml-auto">
-              {/* 테마 전환 버튼 */}
+              <LanguageSwitcher />
               <ThemeToggle />
-              {/* 탑바 접기/펼치기 버튼 */}
               <Button
                 variant="ghost"
                 size="icon"
@@ -80,7 +80,7 @@ export default function MenusLayout({
         </header>
 
         {/* 컨텐츠 - 나머지 공간 */}
-        <main className="flex-1 overflow-auto bg-background">
+        <main className="flex-1 overflow-auto bg-background p-6">
           {children}
         </main>
       </div>

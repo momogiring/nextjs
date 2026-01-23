@@ -18,23 +18,28 @@ import { RecentAccessRecordsWidget } from '@/features/dashboard/components/Recen
 import { RecentAlertsListWidget } from '@/features/dashboard/components/RecentAlertsListWidget';
 import { LocationBreakdownWidget } from '@/features/dashboard/components/LocationBreakdownWidget';
 import { EquipmentStatusWidget } from '@/features/dashboard/components/EquipmentStatusWidget';
+import { useLocale } from 'next-intl';
 
 export default function DashboardPage() {
   const router = useRouter();
+  const locale = useLocale();
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
 
   useEffect(() => {
+    // 인증 상태가 false로 변경될 때만 로그인 페이지로 리다이렉트
+    // 언어 전환 시에는 실행되지 않도록 함
     if (!isAuthenticated) {
-      router.push('/login');
+      router.push(`/${locale}/login`);
     }
-  }, [isAuthenticated, router]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated]); // router와 locale을 dependency에서 제거
 
   if (!isAuthenticated) {
     return null;
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="space-y-6">
       {/* 페이지 제목 */}
       <div>
         <h1 className="text-3xl font-bold">출입통제 및 외곽감시 모니터링</h1>
