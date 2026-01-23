@@ -1,20 +1,26 @@
 import { configureStore } from '@reduxjs/toolkit';
+import { authApi } from '@/features/auth/api/authApi';
+import { menuApi } from '@/features/menu/api/menuApi'; // 추가
+import counterReducer from '@/features/counter/counterSlice';
+import authReducer from '@/features/auth/store/authSlice';
 
 export const makeStore = () => {
   return configureStore({
     reducer: {
-      // 여기에 추후 slice들을 추가합니다
+      counter: counterReducer,
+      auth: authReducer,
+      [authApi.reducerPath]: authApi.reducer,
+      [menuApi.reducerPath]: menuApi.reducer, // 추가
     },
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware({
         serializableCheck: {
-          // Next.js와의 호환성을 위한 설정
           ignoredActions: ['persist/PERSIST'],
         },
-      }),
+      })
+        .concat(authApi.middleware)
+        .concat(menuApi.middleware), // 추가
   });
 };
 
-export type AppStore = ReturnType<typeof makeStore>;
-export type RootState = ReturnType<AppStore['getState']>;
-export type AppDispatch = AppStore['dispatch'];
+// ... 나머지 코드

@@ -20,6 +20,7 @@ Next.js 15+ 기반의 React 애플리케이션 프로젝트입니다.
 - **RTK Query** - 서버 상태 관리를 위한 데이터 페칭 및 캐싱 (Redux Toolkit에 포함)
 
 ### 추가 라이브러리
+- **next-themes 0.4.6** - 다크/라이트 모드 테마 전환 라이브러리
 - **@microsoft/signalr 10.0.0** - 실시간 양방향 통신 (WebSocket 기반)
 - **konva 10.2.0** - 2D Canvas 라이브러리
 - **react-konva 19.2.1** - Konva를 React에서 사용하기 위한 래퍼
@@ -40,8 +41,11 @@ nextjs/
 │   └── page.tsx               # 홈 페이지 컴포넌트 (/ 경로)
 │
 ├── components/                 # 공통 컴포넌트
-│   └── providers/              # Provider 컴포넌트
-│       └── ReduxProvider.tsx  # Redux Provider 컴포넌트
+│   ├── providers/              # Provider 컴포넌트
+│   │   ├── ReduxProvider.tsx  # Redux Provider 컴포넌트
+│   │   └── ThemeProvider.tsx  # 테마 Provider 컴포넌트 (next-themes)
+│   └── theme/                  # 테마 관련 컴포넌트
+│       └── ThemeToggle.tsx    # 다크/라이트 모드 전환 버튼
 │
 ├── features/                   # Feature-based 기능 디렉토리
 │   └── index.ts               # Feature exports
@@ -83,6 +87,8 @@ Next.js App Router의 핵심 디렉토리입니다. 이 폴더 내의 파일과 
 공통 컴포넌트를 저장하는 디렉토리입니다.
 
 - **`providers/ReduxProvider.tsx`**: Redux Store를 애플리케이션에 제공하는 Provider 컴포넌트입니다. Client Component로 작성되어 있습니다.
+- **`providers/ThemeProvider.tsx`**: next-themes의 ThemeProvider를 래핑한 컴포넌트입니다. 다크/라이트 모드 전환 기능을 제공합니다.
+- **`theme/ThemeToggle.tsx`**: 다크/라이트 모드 전환 버튼 컴포넌트입니다. 탑바에 배치되어 사용자가 테마를 전환할 수 있습니다.
 
 ### `/features`
 Feature-based 구조로 기능을 모듈화하는 디렉토리입니다. 각 기능별로 독립적인 폴더를 생성하여 컴포넌트, hooks, store, API 등을 관리합니다.
@@ -147,11 +153,39 @@ npm run lint
 - Redux 타입 안전 Hooks (`lib/hooks/redux.ts`)
 - Feature-based 폴더 구조 기본 디렉토리 생성 (`features/`)
 - 환경 변수 예제 파일 (`.env.example`)
+- 다크/라이트 모드 테마 전환 기능 (`next-themes`, `components/providers/ThemeProvider.tsx`, `components/theme/ThemeToggle.tsx`)
+- 인증 기능 (로그인 페이지, Redux 상태 관리, RTK Query API)
+- 대시보드 페이지 (모니터링 위젯 컴포넌트)
+- 사이드바 및 탑바 레이아웃 (접기/펼치기 기능)
 
 ### 🔄 추가 설정 가능 사항
-- RTK Query API 설정 (서버 상태 관리)
 - SignalR 연결 설정 (실시간 통신)
-- 실제 Feature 모듈 개발 (각 기능별 폴더 및 파일 생성)
+- 추가 Feature 모듈 개발 (각 기능별 폴더 및 파일 생성)
+- API 서버 연결 및 통신 구현
+
+## 주요 기능
+
+### 인증 시스템
+- 로그인 페이지 (`/login`)
+- Redux를 통한 인증 상태 관리
+- RTK Query를 사용한 로그인 API 통신
+- 미인증 사용자 자동 리다이렉트
+
+### 대시보드
+- 출입통제 및 외곽감시 모니터링 대시보드
+- 실시간 현황 위젯 (현재 내부 인원, 오늘 출입, 카메라 상태, 최근 알림 등)
+- 모니터링 데이터 표시 (최근 출입 기록, 알림 목록, 위치별 현황, 장비 상태 등)
+
+### 레이아웃
+- 사이드바 (접기/펼치기 기능)
+- 탑바 (접기/펼치기 기능)
+- 테마 전환 버튼 (탑바 우측)
+
+### 테마 시스템
+- 다크/라이트 모드 지원
+- 시스템 테마 자동 감지
+- 로컬 스토리지를 통한 설정 저장
+- SSR 호환 (깜빡임 없는 전환)
 
 ## 참고 자료
 
@@ -160,3 +194,4 @@ npm run lint
 - [Redux Toolkit 공식 문서](https://redux-toolkit.js.org)
 - [Tailwind CSS 공식 문서](https://tailwindcss.com/docs)
 - [shadcn/ui 공식 문서](https://ui.shadcn.com)
+- [next-themes 공식 문서](https://github.com/pacocoursey/next-themes)
